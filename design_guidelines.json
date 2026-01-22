@@ -1,0 +1,148 @@
+{
+  "project_name": "Servis Celularesh Muça Dashboard",
+  "design_philosophy": {
+    "identity": "E1: The Anti-AI Designer",
+    "core_concept": "The Digital Workbench",
+    "vibe": "Technical, Precision, Deep, Reliable",
+    "archetype": "The Performance Pro (Deep Technical Blue Variant)",
+    "principles": [
+      "Density over Fluff: Technicians need data, not whitespace.",
+      "Contrast is King: Dark mode must be legible in low-light workshops.",
+      "Function First: Every pixel must serve the repair workflow.",
+      "Tactile UI: Buttons and inputs should feel 'clicky' and solid."
+    ]
+  },
+  "typography": {
+    "font_family": {
+      "headings": "Manrope, sans-serif",
+      "body": "Inter, sans-serif",
+      "mono": "JetBrains Mono, monospace"
+    },
+    "weights": {
+      "headings": "700 (Bold) or 800 (ExtraBold)",
+      "body": "400 (Regular) and 500 (Medium)",
+      "labels": "600 (SemiBold)"
+    },
+    "scale": {
+      "h1": "text-3xl md:text-4xl tracking-tight font-bold",
+      "h2": "text-2xl tracking-tight font-bold",
+      "h3": "text-xl font-semibold tracking-tight",
+      "body": "text-sm leading-relaxed",
+      "small": "text-xs font-medium text-muted-foreground",
+      "mono": "font-mono text-xs tracking-wide"
+    },
+    "imports": [
+      "@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Manrope:wght@500;700;800&display=swap');"
+    ]
+  },
+  "colors": {
+    "theme": "dark",
+    "palette": {
+      "background": "#0f172a",
+      "foreground": "#f8fafc",
+      "card": "#1e293b",
+      "card_foreground": "#f8fafc",
+      "popover": "#1e293b",
+      "popover_foreground": "#f8fafc",
+      "primary": "#3b82f6",
+      "primary_foreground": "#ffffff",
+      "secondary": "#334155",
+      "secondary_foreground": "#f8fafc",
+      "muted": "#1e293b",
+      "muted_foreground": "#94a3b8",
+      "accent": "#0ea5e9",
+      "accent_foreground": "#ffffff",
+      "destructive": "#ef4444",
+      "destructive_foreground": "#ffffff",
+      "border": "#334155",
+      "input": "#334155",
+      "ring": "#3b82f6"
+    },
+    "chart_colors": [
+      "#3b82f6",
+      "#0ea5e9",
+      "#10b981",
+      "#f59e0b",
+      "#ef4444"
+    ],
+    "status_colors": {
+      "success": "#10b981",
+      "warning": "#f59e0b",
+      "error": "#ef4444",
+      "info": "#3b82f6"
+    }
+  },
+  "layout": {
+    "grid_system": "Bento Grid (Mode B: High Density)",
+    "spacing": {
+      "container_padding": "p-4 md:p-6 lg:p-8",
+      "element_gap": "gap-4",
+      "section_gap": "gap-6"
+    },
+    "structure": {
+      "sidebar_width": "w-64",
+      "sidebar_collapsed_width": "w-16",
+      "topbar_height": "h-16"
+    },
+    "border_radius": {
+      "default": "rounded-lg",
+      "card": "rounded-xl",
+      "button": "rounded-md",
+      "input": "rounded-md"
+    }
+  },
+  "components": {
+    "buttons": {
+      "primary": "bg-primary hover:bg-primary/90 text-primary-foreground shadow-sm font-medium transition-all active:scale-95",
+      "secondary": "bg-secondary hover:bg-secondary/80 text-secondary-foreground font-medium transition-all active:scale-95",
+      "ghost": "hover:bg-accent hover:text-accent-foreground transition-colors",
+      "outline": "border border-input bg-background hover:bg-accent hover:text-accent-foreground"
+    },
+    "cards": {
+      "style": "bg-card text-card-foreground border border-border shadow-sm",
+      "hover": "hover:border-primary/50 transition-colors duration-300"
+    },
+    "inputs": {
+      "style": "flex h-10 w-full rounded-md border border-input bg-background px-3 py-2 text-sm ring-offset-background file:border-0 file:bg-transparent file:text-sm file:font-medium placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50"
+    },
+    "tables": {
+      "style": "w-full caption-bottom text-sm",
+      "header": "h-12 px-4 text-left align-middle font-medium text-muted-foreground [&:has([role=checkbox])]:pr-0",
+      "row": "border-b transition-colors hover:bg-muted/50 data-[state=selected]:bg-muted",
+      "cell": "p-4 align-middle [&:has([role=checkbox])]:pr-0"
+    }
+  },
+  "visual_enhancers": {
+    "glassmorphism": "backdrop-blur-md bg-background/80 border-b border-border/50",
+    "gradients": "bg-gradient-to-br from-slate-900 to-slate-800",
+    "shadows": "shadow-lg shadow-black/20",
+    "borders": "border border-white/10"
+  },
+  "assets": {
+    "icons": "Lucide React (default) or Phosphor Icons (recommended for technical feel)",
+    "images": {
+      "login_bg": "https://images.unsplash.com/photo-1639776739297-f7e1f21526f4?crop=entropy&cs=srgb&fm=jpg&q=85",
+      "circuit_texture": "https://images.unsplash.com/photo-1563770660941-20978e870e26?crop=entropy&cs=srgb&fm=jpg&q=85",
+      "broken_phone": "https://images.unsplash.com/photo-1746005718007-f7049ff86c6c?crop=entropy&cs=srgb&fm=jpg&q=85"
+    }
+  },
+  "instructions_to_main_agent": [
+    "1. SETUP: Install 'lucide-react', 'recharts', 'date-fns', 'clsx', 'tailwind-merge' if not present.",
+    "2. THEME: Force Dark Mode by default. Apply the 'dark' class to the root HTML element or body.",
+    "3. LAYOUT: Create a persistent SidebarLayout component that wraps all dashboard pages.",
+    "4. DASHBOARD: Use a Bento Grid layout for the main dashboard. Mix large summary cards with smaller stat cards.",
+    "5. TABLES: Implement a reusable DataTable component with search, pagination, and sort. This is critical for Inventory and Repairs.",
+    "6. FORMS: Use Shadcn Form components (React Hook Form + Zod) for all inputs (New Repair, Add Inventory).",
+    "7. LANGUAGE: All UI text must be in ALBANIAN (Shqip). Use 'Shto' for Add, 'Ruaj' for Save, 'Anulo' for Cancel, etc.",
+    "8. LOGIN: Create a split-screen login page. Left side: Form. Right side: Image (login_bg) with a dark overlay.",
+    "9. DATA-TESTID: Add 'data-testid' to all buttons, inputs, and major containers."
+  ],
+  "universal_guidelines": [
+    "Avoid generic 'AI slop' designs. Use the specified color palette strictly.",
+    "Do not use gradients for text or backgrounds unless specified.",
+    "Ensure all text has sufficient contrast (WCAG AA).",
+    "Use 'sonner' for toast notifications.",
+    "Components must use named exports.",
+    "Pages must use default exports."
+  ]
+}
