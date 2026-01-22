@@ -77,4 +77,20 @@ export const statsApi = {
     getDailySales: (days) => api.get('/stats/daily-sales', { params: { days } }),
 };
 
+// Services API
+export const servicesApi = {
+    create: (service) => api.post('/services', service),
+    getAll: (params) => api.get('/services', { params }),
+    update: (id, data) => api.put(`/services/${id}`, data),
+    delete: (id) => api.delete(`/services/${id}`),
+};
+
+// Warranties API
+export const warrantiesApi = {
+    create: (warranty) => api.post('/warranties', warranty),
+    getAll: (params) => api.get('/warranties', { params }),
+    getOne: (id) => api.get(`/warranties/${id}`),
+    delete: (id) => api.delete(`/warranties/${id}`),
+};
+
 export default api;
