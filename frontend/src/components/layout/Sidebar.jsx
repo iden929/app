@@ -9,7 +9,9 @@ import {
     LogOut,
     Smartphone,
     Menu,
-    X
+    X,
+    Settings,
+    Shield
 } from 'lucide-react';
 import { useAuth } from '../../context/AuthContext';
 import { Button } from '../ui/button';
@@ -22,6 +24,8 @@ const navItems = [
     { path: '/inventory', icon: Package, label: 'Inventari' },
     { path: '/customers', icon: Users, label: 'Klientët' },
     { path: '/repairs', icon: Wrench, label: 'Riparimet' },
+    { path: '/services', icon: Settings, label: 'Shërbimet' },
+    { path: '/warranties', icon: Shield, label: 'Garancitë' },
     { path: '/reports', icon: BarChart3, label: 'Raportet' },
 ];
 
