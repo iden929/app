@@ -9,6 +9,8 @@ import Inventory from "./pages/Inventory";
 import Customers from "./pages/Customers";
 import Repairs from "./pages/Repairs";
 import Reports from "./pages/Reports";
+import Services from "./pages/Services";
+import Warranties from "./pages/Warranties";
 
 function App() {
   return (
@@ -22,6 +24,8 @@ function App() {
             <Route path="/inventory" element={<Inventory />} />
             <Route path="/customers" element={<Customers />} />
             <Route path="/repairs" element={<Repairs />} />
+            <Route path="/services" element={<Services />} />
+            <Route path="/warranties" element={<Warranties />} />
             <Route path="/reports" element={<Reports />} />
           </Route>
         </Routes>
