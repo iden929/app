@@ -154,6 +154,60 @@ class DashboardStats(BaseModel):
     low_stock_items: int
     total_customers: int
 
+# Services (Shërbimet - iCloud Bypass, FRP, etc.)
+class ServiceCreate(BaseModel):
+    name: str
+    description: Optional[str] = None
+    price: float = 0.0
+    warranty_months: int = 12
+    is_active: bool = True
+
+class Service(BaseModel):
+    model_config = ConfigDict(extra="ignore")
+    id: str = Field(default_factory=lambda: str(uuid.uuid4()))
+    name: str
+    description: Optional[str] = None
+    price: float = 0.0
+    warranty_months: int = 12
+    is_active: bool = True
+    created_at: str = Field(default_factory=lambda: datetime.now(timezone.utc).isoformat())
+
+class ServiceUpdate(BaseModel):
+    name: Optional[str] = None
+    description: Optional[str] = None
+    price: Optional[float] = None
+    warranty_months: Optional[int] = None
+    is_active: Optional[bool] = None
+
+# Warranty (Garancitë)
+class WarrantyCreate(BaseModel):
+    customer_name: str
+    customer_phone: str
+    device_type: str
+    device_model: str
+    imei: Optional[str] = None
+    service_type: str  # icloud_bypass, frp_bypass, etc.
+    price: float = 0.0
+    warranty_months: int = 12
+    notes: Optional[str] = None
+
+class Warranty(BaseModel):
+    model_config = ConfigDict(extra="ignore")
+    id: str = Field(default_factory=lambda: str(uuid.uuid4()))
+    warranty_number: str = Field(default_factory=lambda: f"GAR-{datetime.now().strftime('%Y%m%d')}-{str(uuid.uuid4())[:6].upper()}")
+    customer_name: str
+    customer_phone: str
+    device_type: str
+    device_model: str
+    imei: Optional[str] = None
+    service_type: str
+    price: float = 0.0
+    warranty_months: int = 12
+    start_date: str = Field(default_factory=lambda: datetime.now(timezone.utc).strftime("%Y-%m-%d"))
+    end_date: str = ""
+    notes: Optional[str] = None
+    created_at: str = Field(default_factory=lambda: datetime.now(timezone.utc).isoformat())
+
 # ================== AUTH HELPERS ==================
 
 def create_access_token(data: dict):
