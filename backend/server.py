@@ -512,6 +512,96 @@ async def get_daily_sales_stats(
     results = await db.daily_sales.aggregate(pipeline).to_list(100)
     return results
 
+# ================== SERVICES ROUTES ==================
+
+@api_router.post("/services", response_model=Service)
+async def create_service(service: ServiceCreate, current_user: dict = Depends(get_current_user)):
+    service_obj = Service(**service.model_dump())
+    doc = service_obj.model_dump()
+    await db.services.insert_one(doc)
+    return service_obj
+
+@api_router.get("/services", response_model=List[Service])
+async def get_services(
+    active_only: bool = False,
+    current_user: dict = Depends(get_current_user)
+):
+    query = {}
+    if active_only:
+        query["is_active"] = True
+    services = await db.services.find(query, {"_id": 0}).sort("name", 1).to_list(1000)
+    return services
+
+@api_router.put("/services/{service_id}", response_model=Service)
+async def update_service(
+    service_id: str,
+    update: ServiceUpdate,
+    current_user: dict = Depends(get_current_user)
+):
+    update_data = {k: v for k, v in update.model_dump().items() if v is not None}
+    result = await db.services.find_one_and_update(
+        {"id": service_id},
+        {"$set": update_data},
+        return_document=True
+    )
+    if not result:
+        raise HTTPException(status_code=404, detail="Shërbimi nuk u gjet")
+    del result["_id"]
+    return Service(**result)
+
+@api_router.delete("/services/{service_id}")
+async def delete_service(service_id: str, current_user: dict = Depends(get_current_user)):
+    result = await db.services.delete_one({"id": service_id})
+    if result.deleted_count == 0:
+        raise HTTPException(status_code=404, detail="Shërbimi nuk u gjet")
+    return {"message": "Shërbimi u fshi me sukses"}
+
+# ================== WARRANTY ROUTES ==================
+
+@api_router.post("/warranties", response_model=Warranty)
+async def create_warranty(warranty: WarrantyCreate, current_user: dict = Depends(get_current_user)):
+    warranty_data = warranty.model_dump()
+    warranty_obj = Warranty(**warranty_data)
+    
+    # Calculate end date
+    start = datetime.strptime(warranty_obj.start_date, "%Y-%m-%d")
+    end = start + timedelta(days=warranty_obj.warranty_months * 30)
+    warranty_obj.end_date = end.strftime("%Y-%m-%d")
+    
+    doc = warranty_obj.model_dump()
+    await db.warranties.insert_one(doc)
+    return warranty_obj
+
+@api_router.get("/warranties", response_model=List[Warranty])
+async def get_warranties(
+    search: Optional[str] = None,
+    current_user: dict = Depends(get_current_user)
+):
+    query = {}
+    if search:
+        query["$or"] = [
+            {"customer_name": {"$regex": search, "$options": "i"}},
+            {"customer_phone": {"$regex": search, "$options": "i"}},
+            {"warranty_number": {"$regex": search, "$options": "i"}},
+            {"device_model": {"$regex": search, "$options": "i"}}
+        ]
+    warranties = await db.warranties.find(query, {"_id": 0}).sort("created_at", -1).to_list(1000)
+    return warranties
+
+@api_router.get("/warranties/{warranty_id}", response_model=Warranty)
+async def get_warranty(warranty_id: str, current_user: dict = Depends(get_current_user)):
+    warranty = await db.warranties.find_one({"id": warranty_id}, {"_id": 0})
+    if not warranty:
+        raise HTTPException(status_code=404, detail="Garancia nuk u gjet")
+    return Warranty(**warranty)
+
+@api_router.delete("/warranties/{warranty_id}")
+async def delete_warranty(warranty_id: str, current_user: dict = Depends(get_current_user)):
+    result = await db.warranties.delete_one({"id": warranty_id})
+    if result.deleted_count == 0:
+        raise HTTPException(status_code=404, detail="Garancia nuk u gjet")
+    return {"message": "Garancia u fshi me sukses"}
+
 # ================== HEALTH CHECK ==================
 
 @api_router.get("/")
